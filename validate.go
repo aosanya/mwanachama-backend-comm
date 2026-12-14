@@ -26,6 +26,10 @@ func invalid(role string) error {
 }
 
 func Check(s *spec.Spec, role string, v any) error {
+	return CheckExcept(s, role, v)
+}
+
+func CheckExcept(s *spec.Spec, role string, v any, skipValues ...string) error {
 	o, ok := s.ByRole(role)
 	if !ok {
 		return fmt.Errorf("comm: no object fills the role %q", role)
@@ -51,7 +55,7 @@ func Check(s *spec.Spec, role string, v any) error {
 		if err := refuseUndrawnMessage(role, f.Name, text); err != nil {
 			return err
 		}
-		if len(f.Values) > 0 && !holds(f.Values, text) {
+		if len(f.Values) > 0 && !holds(skipValues, f.Name) && !holds(f.Values, text) {
 			return fmt.Errorf("%w: %q is not one of %s's declared values", invalid(role), text, f.Name)
 		}
 		if f.Matches != "" && text != "" {

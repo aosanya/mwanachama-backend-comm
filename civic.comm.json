@@ -126,8 +126,7 @@
             "task",
             "post",
             "market",
-            "report",
-            "practice"
+            "report"
           ]
         },
         {
@@ -185,8 +184,7 @@
             "group_order_called_off",
             "report_handed_over",
             "payment_late",
-            "payment_list_handed_over",
-            "work_submitted"
+            "payment_list_handed_over"
           ]
         },
         {
@@ -217,8 +215,7 @@
             "notice",
             "quote",
             "draft",
-            "report",
-            "send"
+            "report"
           ]
         }
       ]
@@ -244,8 +241,7 @@
             "task",
             "post",
             "market",
-            "report",
-            "practice"
+            "report"
           ]
         }
       ]

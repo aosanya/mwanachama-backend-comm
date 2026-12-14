@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"slices"
 	"strings"
 	"time"
 
@@ -21,6 +22,7 @@ type NotificationStore struct {
 	clock    Clock
 	onRaised func(context.Context, models.Notification)
 	mutable  Mutable
+	declared DeclaredCategories
 }
 
 type Mutable func(ctx context.Context, event models.NotificationEvent) (mutable bool, known bool)
@@ -107,6 +109,10 @@ func (s *NotificationStore) Raise(ctx context.Context, n models.Notification) (m
 	if err := n.Validate(); err != nil {
 		return models.Notification{}, err
 	}
+	return s.insertRaised(ctx, n)
+}
+
+func (s *NotificationStore) insertRaised(ctx context.Context, n models.Notification) (models.Notification, error) {
 	if err := s.refuseIfMuted(ctx, n); err != nil {
 		return models.Notification{}, err
 	}
@@ -123,6 +129,16 @@ func (s *NotificationStore) Raise(ctx context.Context, n models.Notification) (m
 		s.onRaised(ctx, n)
 	}
 	return n, nil
+}
+
+func (s *NotificationStore) RaiseDeclared(ctx context.Context, n models.Notification) (models.Notification, error) {
+	if err := CheckExcept(s.store.Spec(), roleNotification, n, "category", "event", "subject_kind"); err != nil {
+		return models.Notification{}, err
+	}
+	if err := n.ValidateDeclared(); err != nil {
+		return models.Notification{}, err
+	}
+	return s.insertRaised(ctx, n)
 }
 
 func (s *NotificationStore) refuseIfMuted(ctx context.Context, n models.Notification) error {
@@ -168,7 +184,7 @@ func (s *NotificationStore) SetPreference(ctx context.Context, actorID string, c
 	p := models.NotificationPreference{
 		ID: newID(), ActorID: actorID, Category: category, Muted: muted, ChangedAt: s.clock(),
 	}
-	if err := Check(s.store.Spec(), roleNotificationPreference, p); err != nil {
+	if err := s.checkPreference(ctx, p); err != nil {
 		return models.NotificationPreference{}, err
 	}
 	if err := p.Validate(); err != nil {
@@ -208,3 +224,14 @@ func (s *NotificationStore) IsMuted(ctx context.Context, actorID string, categor
 }
 
 var _ models.NotificationRepository = (*NotificationStore)(nil)
+
+type DeclaredCategories func(ctx context.Context) []models.NotificationCategory
+
+func (s *NotificationStore) UseDeclaredCategories(d DeclaredCategories) { s.declared = d }
+
+func (s *NotificationStore) checkPreference(ctx context.Context, p models.NotificationPreference) error {
+	if models.IsNotificationCategory(p.Category) || s.declared == nil || !slices.Contains(s.declared(ctx), p.Category) {
+		return Check(s.store.Spec(), roleNotificationPreference, p)
+	}
+	return CheckExcept(s.store.Spec(), roleNotificationPreference, p, "category")
+}

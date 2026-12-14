@@ -25,7 +25,7 @@ var messagesThatDrawNothing = map[string]string{
 
 var messagesThatDraw = map[string]string{
 	"a real message":                        "Hello, the bin lorry is late.",
-	"an accented Hungarian message":         "Árvíztűrő tükörfúrógép, köszönöm szépen!",
+	"an accented accented message":         "Árvíztűrő tükörfúrógép, köszönöm szépen!",
 	"a decomposed accent":                   "Kovacs\u0301 Adam",
 	"a message over several lines":          "First line\n\n\tSecond line",
 	"an emoji joined by a zero width":       "\U0001f468\u200d\U0001f469\u200d\U0001f467",

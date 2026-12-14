@@ -24,14 +24,13 @@ const (
 	CategoryPost     NotificationCategory = "post"
 	CategoryMarket   NotificationCategory = "market"
 	CategoryReport   NotificationCategory = "report"
-	CategoryPractice NotificationCategory = "practice"
 )
 
 var notificationCategories = []NotificationCategory{
 	CategorySurvey, CategoryResults, CategoryContribution,
 	CategoryMerchandise, CategoryChat, CategoryMembership, CategorySecurity,
 	CategoryApproval, CategoryItem, CategoryCase, CategoryTask, CategoryPost,
-	CategoryMarket, CategoryReport, CategoryPractice,
+	CategoryMarket, CategoryReport,
 }
 
 func NotificationCategories() []NotificationCategory {
@@ -148,7 +147,6 @@ const (
 	EventReportHandedOver             NotificationEvent = "report_handed_over"
 	EventPaymentLate                  NotificationEvent = "payment_late"
 	EventPaymentListHandedOver        NotificationEvent = "payment_list_handed_over"
-	EventWorkSubmitted                NotificationEvent = "work_submitted"
 )
 
 var notificationEventCategory = map[NotificationEvent]NotificationCategory{
@@ -211,7 +209,6 @@ var notificationEventCategory = map[NotificationEvent]NotificationCategory{
 	EventReportHandedOver:             CategoryReport,
 	EventPaymentLate:                  CategoryTask,
 	EventPaymentListHandedOver:        CategoryTask,
-	EventWorkSubmitted:                CategoryPractice,
 }
 
 var notificationEventUnmutable = map[NotificationEvent]bool{
@@ -273,7 +270,6 @@ const (
 	SubjectQuote              NotificationSubjectKind = "quote"
 	SubjectDraft              NotificationSubjectKind = "draft"
 	SubjectReport             NotificationSubjectKind = "report"
-	SubjectSend               NotificationSubjectKind = "send"
 )
 
 var notificationSubjectKinds = []NotificationSubjectKind{
@@ -285,7 +281,6 @@ var notificationSubjectKinds = []NotificationSubjectKind{
 	SubjectItem, SubjectItemDigest, SubjectRecordChange,
 	SubjectCase, SubjectTask, SubjectRecord, SubjectPoll, SubjectPost,
 	SubjectPoster, SubjectAsk, SubjectGroupOrder, SubjectNotice, SubjectQuote, SubjectDraft, SubjectReport,
-	SubjectSend,
 }
 
 func NotificationSubjectKinds() []NotificationSubjectKind {

@@ -86,7 +86,7 @@ func TestChat_PersonCannotDoStoreControlCharactersInAMessageOrALabel(t *testing.
 	}
 }
 
-func TestChat_PersonCanDoWriteMultiLineHungarianText(t *testing.T) {
+func TestChat_PersonCanDoWriteMultiLineAccentedText(t *testing.T) {
 	f := cover13Setup(t)
 	ctx := context.Background()
 	thread, err := f.m.ChatStore.StartThread(ctx, "grp-1", "Szemétszállítás – Árvíztűrő tükörfúrógép \U0001F642")
